@@ -1,0 +1,149 @@
+@import '../../variables';
+@import '../../mixins';
+
+:host {
+  display: block;
+  @include card;
+  margin-bottom: $spacing-xl;
+}
+
+h3 {
+  font-size: $font-size-lg;
+  margin-bottom: $spacing-lg;
+  color: $text-primary;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $border-color;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  position: relative; // For positioning context if needed
+
+  &.is-hidden {
+    opacity: 0.5;
+    border: 1px dashed $text-secondary;
+    padding: $spacing-xs;
+    border-radius: $radius-md;
+
+    label::after {
+      content: ' (Hidden)';
+      font-size: 0.8em;
+      color: $error-color;
+    }
+  }
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-label-group {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $text-secondary;
+
+    &.required::after {
+      content: '*';
+      color: $error-color;
+      margin-left: 2px;
+    }
+  }
+}
+
+.security-icon {
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: $text-secondary;
+  transition: $transition-base;
+  padding: 2px;
+  border-radius: 4px;
+
+  &:hover {
+    color: $primary-color;
+    background-color: rgba($primary-color, 0.1);
+  }
+}
+
+.field-settings-popover {
+  position: absolute;
+  top: 2rem;
+  right: 0;
+  background-color: $surface-color;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-lg;
+  border-radius: $radius-md;
+  z-index: 20;
+  padding: $spacing-sm;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  animation: slideDown 0.2s ease-out;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    font-size: $font-size-sm;
+    color: $text-primary;
+    cursor: pointer;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-sm;
+
+    &:hover {
+      background-color: $background-color;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input {
+  @include input-base;
+
+  &:read-only {
+    background-color: $background-color;
+    cursor: not-allowed;
+    border-style: dashed;
+  }
+}
+
+.savebutton {
+  @include button-primary;
+  width: 100%;
+
+  @media (min-width: 640px) {
+    width: auto;
+  }
+}

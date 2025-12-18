@@ -1,0 +1,71 @@
+@import '../../variables';
+@import '../../mixins';
+
+:host {
+  display: block;
+  @include card;
+}
+
+h3 {
+  font-size: $font-size-lg;
+  margin-bottom: $spacing-lg;
+  color: $text-primary;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $border-color;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: $font-size-sm;
+
+  thead {
+    background-color: $background-color;
+
+    th {
+      padding: $spacing-md;
+      font-weight: 600;
+      color: $text-secondary;
+      border-bottom: 1px solid $border-color;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $border-color;
+      transition: background-color 0.2s;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &:hover {
+        background-color: rgba($primary-color, 0.02);
+      }
+
+      td {
+        padding: $spacing-md;
+        color: $text-primary;
+      }
+    }
+  }
+}
+
+.actions {
+  margin-top: $spacing-lg;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.savebutton {
+  @include button-primary;
+}

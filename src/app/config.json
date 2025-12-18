@@ -1,0 +1,78 @@
+[
+  {
+    "type": "section",
+    "fields": [
+      {
+        "label": "Name",
+        "name": "name",
+        "type": "text",
+        "mandatory": true
+      },
+      {
+        "label": "Age",
+        "name": "age",
+        "type": "number",
+        "readonly": true
+      },
+      {
+        "label": "DOB",
+        "name": "date",
+        "type": "date",
+        "hidden": false
+      }
+    ],
+    "button": [
+      {
+        "text": "submit",
+        "action": "save"
+      }
+    ]
+  },
+  {
+    "type": "section",
+    "fields": [
+      {
+        "label": "Name",
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "label": "Age",
+        "name": "age",
+        "type": "number"
+      }
+    ],
+    "button": [
+      {
+        "text": "submit",
+        "action": "save"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "columns": [
+      "id",
+      "name",
+      "age"
+    ],
+    "data": [
+      {
+        "id": 1,
+        "name": "John",
+        "age": 28
+      },
+      {
+        "id": 2,
+        "name": "Alice",
+        "age": 24
+      }
+    ],
+    "button": [
+      {
+        "text": "submit",
+        "action": "save"
+      }
+    ]
+  }
+]

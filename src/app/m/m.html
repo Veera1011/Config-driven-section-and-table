@@ -1,0 +1,15 @@
+<div class="page-container">
+
+  <div *ngFor="let c of config" class="block">
+
+    <div *ngIf="c.type === 'section'">
+      <app-section [config]="c" (em)="savee($event)"></app-section>
+    </div>
+
+    <div *ngIf="c.type === 'table'">
+      <app-table [config]="c"></app-table>
+    </div>
+
+  </div>
+
+</div>

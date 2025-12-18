@@ -1,0 +1,51 @@
+<h3>{{ config.type | titlecase }}</h3>
+
+<div class="form-grid">
+
+  <div *ngFor="let field of config.fields" class="form-field" [class.is-hidden]="field.hidden">
+
+    <div class="field-header">
+      <div class="field-label-group">
+        <label [class.required]="field.mandatory">{{ field.label }}</label>
+      </div>
+
+      <div class="security-icon" (click)="toggleSettings(field)" title="Field Settings">
+        <i class="fa fa-shield" aria-hidden="true"></i>
+      </div>
+
+      <div class="field-settings-popover" *ngIf="field.showSettings" (mouseleave)="field.showSettings = false">
+        <label>
+          <input type="checkbox" [(ngModel)]="field.mandatory"> Mandatory
+        </label>
+        <!-- <label>
+          <input type="checkbox" [(ngModel)]="field.hidden"> Hidden
+        </label> -->
+        <label>
+          <input type="checkbox" [(ngModel)]="field.readonly"> Read-Only
+        </label>
+      </div>
+    </div>
+
+    <ng-container [ngSwitch]="field.type">
+
+      <input *ngSwitchCase="'text'" type="text" [name]="field.name" [(ngModel)]="data[field.name]"
+        [placeholder]="'Enter ' + field.label" [required]="field.mandatory" [readonly]="field.readonly"
+        [disabled]="field.readonly" />
+
+      <input *ngSwitchCase="'number'" type="number" [name]="field.name" [(ngModel)]="data[field.name]"
+        [placeholder]="'Enter ' + field.label" [required]="field.mandatory" [readonly]="field.readonly"
+        [disabled]="field.readonly" />
+
+      <input *ngSwitchCase="'date'" type="date" [name]="field.name" [(ngModel)]="data[field.name]"
+        [required]="field.mandatory" [readonly]="field.readonly" [disabled]="field.readonly" />
+
+    </ng-container>
+  </div>
+
+</div>
+
+<div class="actions" *ngIf="config.button?.[0]">
+  <button class="savebutton" *ngIf="config.button[0].action === 'save'" (click)="save($event)">
+    {{ config.button[0].text | titlecase }}
+  </button>
+</div>

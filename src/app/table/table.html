@@ -1,0 +1,27 @@
+<h3>{{ config.type | titlecase }}</h3>
+
+<div class="table-responsive">
+  <table>
+    <thead>
+      <tr>
+        <th *ngFor="let col of config.columns">
+          {{ col | uppercase }}
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let row of config.data">
+        <td *ngFor="let col of config.columns">
+          {{ row[col] }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- <div class="actions" *ngIf="config.button?.[0]">
+  <button class="savebutton" *ngIf="config.button[0].action === 'save'" (click)="save($event)">
+    {{ config.button[0].text | titlecase }}
+  </button>
+</div> -->

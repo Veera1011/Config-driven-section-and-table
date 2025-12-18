@@ -1,0 +1,26 @@
+@import '../../variables';
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  padding-bottom: $spacing-xl;
+}
+
+.block {
+  // Styles handled by child components (Section/Table are cards themselves)
+  // Or we can add specific block spacing if needed
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
